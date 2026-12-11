@@ -1,0 +1,52 @@
+:root {
+  /* Surface & Canvas */
+  --color-bg-canvas: #f4f8ff;
+  --color-bg-gradient: linear-gradient(160deg, #eff6ff 0%, #f8fafc 55%, #fefce8 100%);
+  --color-surface: #ffffff;
+  --color-surface-soft: #f8fafc;
+  --color-border: #dbeafe;
+  --color-border-strong: #93c5fd;
+
+  /* Brand & Accents */
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-soft: #dbeafe;
+  --color-secondary: #7c3aed;
+  --color-secondary-soft: #ede9fe;
+  --color-accent-sun: #f59e0b;
+  --color-accent-sun-soft: #fef3c7;
+
+  /* Feedback */
+  --color-success: #15803d;
+  --color-success-bg: #dcfce7;
+  --color-success-border: #86efac;
+  --color-retry: #c2410c;
+  --color-retry-bg: #ffedd5;
+  --color-retry-border: #fdba74;
+
+  /* Typography */
+  --color-text-main: #0f172a;
+  --color-text-muted: #475569;
+  --color-code-bg: #1e293b;
+  --color-code-text: #e2e8f0;
+  --color-code-keyword: #93c5fd;
+  --color-code-string: #86efac;
+  --color-code-var: #fcd34d;
+
+  /* Font Stacks */
+  --font-sans: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
+
+  /* Radii & Shadows */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --shadow-card: 0 10px 30px -10px rgba(37, 99, 235, 0.14), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+  --shadow-soft: 0 4px 14px rgba(15, 23, 42, 0.08);
+
+  /* Spacing & Layout */
+  --header-height: 72px;
+  --max-stage-width: 1080px;
+  --tap-min: 48px;
+}

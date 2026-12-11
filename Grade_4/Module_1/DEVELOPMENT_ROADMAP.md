@@ -42,49 +42,47 @@
 - [ ] **GATE:** User review and approval of proposed architecture and plan
 
 ### Stage 3: UI/UX & Design System Preparation
-- [ ] Implement CSS design tokens (`src/styles/tokens.css`, `global.css`)
-- [ ] Build core UI primitives (`Button`, `Card`, `ProgressStepper`, `AudioBar`, `MascotBubble`, `FeedbackBanner`)
-- [ ] Verify tablet & desktop responsiveness and WCAG AA color contrast
+- [x] Implement CSS design tokens (`src/styles/tokens.css`, `global.css`)
+- [x] Build core UI primitives (`ModuleShell`, `AudioControlBar`, `MascotBubble`, `CodeBlockDisplay`, `InteractiveImageMap`, `FeedbackBanner`, `InfoModal`)
+- [x] Verify responsive layout, WCAG-aligned focus indicators, and `>= 48px` tap targets
 
 ### Stage 4: Educational Content & Learning-Flow Authoring
-- [ ] Finalize full Grade 4 copy for Intro, Wonder, Story (6–8 slides), and Reflection
-- [ ] Author narration scripts for every phase screen and transition
-- [ ] Review reading level and pedagogical pacing across all 8 concepts
+- [x] Finalize full Grade 4 copy for Intro, Wonder, Story (7 slides), and Reflection (`src/data/moduleContent.js`)
+- [x] Author narration scripts for every phase screen, simulation, and Practice item (`src/data/audioManifest.js`)
+- [x] Review reading level and pedagogical pacing across all 8 concepts
 
 ### Stage 5: Simulation & Interactive Activity Development
-- [ ] Build Activity 1: Algorithm Sequencer (drag/tap-to-order daily & robot steps)
-- [ ] Build Activity 2: Spot the Code / Programmable Object Selector (aligned image hitboxes)
-- [ ] Build Simulation 1: `print()` Magic Console (interactive message output + friendly syntax checks)
-- [ ] Build Simulation 2: `input()` & Greeting Bot Workshop (name capture + personalized robot reply)
+- [x] Build Activity 1–4 in Wonder (`WonderPhase.jsx`) including aligned image hitboxes (`coded_classroom_scene.svg`)
+- [x] Build Simulation A: Algorithm Sequencer (`AlgorithmSequencer.jsx`)
+- [x] Build Simulation B: Python Command Explorer (`PythonCommandExplorer.jsx` + `pythonSimulator.js`)
+- [x] Build Simulation C: Greeting Bot Workshop (`GreetingBotWorkshop.jsx`)
 
 ### Stage 6: Visual & Story Image Production
-- [ ] Generate/create character illustrations (Mascot Bot & student characters)
-- [ ] Generate/create Story slide illustrations
-- [ ] Generate/create Activity & Simulation graphics with verified coordinates
-- [ ] Generate/create Practice world emblems & question illustrations
-- [ ] Validate all image references with `scripts/validate_assets.js`
+- [x] Create 4 Pip character poses (`pip_happy.jpg`, `pip_thinking.jpg`, `pip_celebrate.jpg`, `pip_confused.jpg`)
+- [x] Create 7 Story slide illustrations (`story_01` & `story_03` AI-generated `.jpg`; `story_02`, `story_04`–`story_07` custom `.svg`)
+- [x] Create interactive desk scene (`coded_classroom_scene.svg`) and achievement badge (`greeting_bot_badge.svg`)
+- [x] Validate all 13/13 image references and hitbox bounds with `scripts/validate_assets.js`
 
 ### Stage 7: ElevenLabs Audio Generation & AudioController
-- [ ] Implement centralized `AudioController` (`src/audio/AudioController.js`) with token-based cancellation
-- [ ] Finalize complete narration text manifest (Phases + Simulations + 100 Questions + 100 Hints)
-- [ ] Implement and dry-run `scripts/generate_audio.js` (Voice ID `Xb7hH8MSUJpSbSDYk0k2`, `.env` API key)
-- [ ] Generate all MP3s offline into `public/assets/audio/`
-- [ ] Validate 100% MP3 coverage and zero missing paths
+- [x] Implement centralized `AudioController` (`src/audio/AudioController.js`) with epoch/token cancellation
+- [x] Finalize complete narration manifest (`232` clips: Phases + Simulations + 100 Questions + 100 Hints)
+- [x] Implement & dry-run verify `scripts/generate_audio.js` (Voice ID `Xb7hH8MSUJpSbSDYk0k2`)
+- [ ] Generate all MP3s offline into `public/assets/audio/` (pending user's private `ELEVENLABS_API_KEY` in `.env`)
+- [ ] Run `node scripts/validate_assets.js --strict-audio` after MP3 generation
 
 ### Stage 8: Practice Phase (10 Worlds × 10 Questions)
-- [ ] Author World 1–5 datasets (50 questions + 50 hints + audio mappings)
-- [ ] Author World 6–10 datasets (50 questions + 50 hints + audio mappings)
-- [ ] Implement Practice Engine supporting MCQ, Sequence Order, Fill-in-Code, Output Prediction, and Image Region Pickers
-- [ ] Verify hint reveal, hint audio playback, feedback banners, and retry flow
+- [x] Author World 1–5 datasets (`src/data/practiceWorlds/worlds1to5.js` — 50 questions)
+- [x] Author World 6–10 datasets (`src/data/practiceWorlds/worlds6to10.js` — 50 questions)
+- [x] Implement Practice Engine (`WorldMap.jsx`, `QuestionRunner.jsx`, `answerValidators.js`)
+- [x] Verify hint reveal, hint audio trigger, feedback banners, and retry flow
 
 ### Stage 9: Full Integration & Functional Build
-- [ ] Wire `App.jsx` phase router, module progress persistence (`localStorage`), and sound controls
-- [ ] Connect every screen, simulation, and Practice world to real images and MP3 audio
-- [ ] Verify `npm run build` succeeds cleanly
+- [x] Wire `App.jsx` phase router, progress persistence (`localStorage`), and centralized audio controls
+- [x] Connect every screen, simulation, and Practice world to real images and narration manifest keys
+- [x] Verify `npm run build` succeeds cleanly
 
 ### Stage 10: Testing, Debugging & Packaging
-- [ ] Write and run Vitest unit tests (`AudioController`, validators, simulation logic, schemas)
-- [ ] Write and run React Testing Library integration tests (phase navigation, Practice retry/hint flow)
-- [ ] Run `scripts/validate_assets.js` with zero errors
-- [ ] Verify `.env` is excluded and no secrets exist in codebase
-- [ ] Prepare final clean build/archive
+- [x] Write and pass Vitest + React Testing Library tests (`tests/audio`, `tests/practice`, `tests/simulations`, `tests/components`)
+- [x] Run `scripts/validate_assets.js` (100/100 questions, 13/13 images, 0 leaked keys)
+- [x] Verify `.env` is excluded and no secrets exist in codebase
+- [ ] Run `--strict-audio` check once MP3s are generated with a valid `ELEVENLABS_API_KEY`

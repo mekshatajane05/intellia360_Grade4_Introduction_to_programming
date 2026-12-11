@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 562" role="img" aria-label="Pip the Robot holding up a glowing output screen sign">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#dcfce7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="562" fill="url(#bg6)"/>
+  <!-- Glowing Display Board held by Pip -->
+  <g transform="translate(275,70)">
+    <rect width="450" height="225" rx="28" fill="#1e293b" stroke="#2563eb" stroke-width="8"/>
+    <rect x="24" y="24" width="402" height="177" rx="18" fill="#0f172a"/>
+    <!-- Friendly Wave & Smiley output graphic (no text) -->
+    <circle cx="135" cy="112" r="48" fill="#fbbf24"/>
+    <circle cx="118" cy="100" r="7" fill="#0f172a"/>
+    <circle cx="152" cy="100" r="7" fill="#0f172a"/>
+    <path d="M114 124q21 18 42 0" fill="none" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+    <rect x="215" y="76" width="168" height="22" rx="11" fill="#86efac"/>
+    <rect x="215" y="116" width="126" height="22" rx="11" fill="#93c5fd"/>
+  </g>
+  <!-- Pip underneath holding the board -->
+  <g transform="translate(410,305)">
+    <rect x="20" y="0" width="140" height="105" rx="30" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>
+    <rect x="38" y="18" width="104" height="62" rx="16" fill="#1e293b"/>
+    <path d="M60 46q10-10 20 0" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+    <path d="M100 46q10-10 20 0" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+    <path d="M74 62q16 12 32 0" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+    <rect x="30" y="108" width="120" height="96" rx="26" fill="#2563eb" stroke="#1e293b" stroke-width="6"/>
+    <!-- Raised arms holding the sign -->
+    <path d="M30 130c-45 -10 -75 -60 -75 -135" fill="none" stroke="#3b82f6" stroke-width="18" stroke-linecap="round"/>
+    <path d="M150 130c45 -10 75 -60 75 -135" fill="none" stroke="#3b82f6" stroke-width="18" stroke-linecap="round"/>
+  </g>
+  <!-- Sparkles -->
+  <path d="M160 150l9 22 22 9-22 9-9 22-9-22-22-9 22-9z" fill="#f59e0b"/>
+  <path d="M840 165l9 22 22 9-22 9-9 22-9-22-22-9 22-9z" fill="#22c55e"/>
+</svg>

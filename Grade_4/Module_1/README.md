@@ -2,61 +2,56 @@
 
 **Topic:** Introduction to Coding, Programming & Python + Greeting Bot  
 **Target Audience:** Grade 4 Students (Ages 9–10, Beginner Level)  
-**Tech Stack:** React + Vite (Greenfield setup; no pre-existing reference project was present in the workspace)
+**Tech Stack:** React 18 + Vite + Vitest + React Testing Library
 
 ---
 
-## Overview
+## Features Implemented
 
-Intellia360 Grade 4, Module 1 introduces young learners to what coding and programming mean, how step-by-step instructions form algorithms, why humans use programming languages like Python, and how to use `print()` and `input()` to build their very own **Greeting Bot**.
-
-The module is designed around a child-friendly, story-driven learning journey featuring:
-- Interactive learning phases (**Intro**, **Wonder**, **Story**, **Simulation**, **Practice**, **Reflection**)
-- Hands-on, age-appropriate Python `print()` & `input()` simulations and a Greeting Bot builder
-- 10 Practice Worlds × 10 unique questions (100 questions total) with individual hints and retry flows
-- Pre-generated, centralized ElevenLabs voice narration (`Xb7hH8MSUJpSbSDYk0k2`) with strict overlap/stale-audio prevention
-- Cohesive custom visual assets with accurate interactive hitboxes
-
----
-
-## Workspace Status
-
-> **Current Phase:** Planning & Initial Setup (Stage 1 & Stage 2 Foundation)  
-> Full module UI, simulation logic, audio MP3s, and image assets are **not yet implemented** pending architecture review.
+- **6-Phase Interactive Learning Journey:**
+  1. **Intro:** Welcomes learners with Pip the Robot, learning objectives, and a real-life coding example.
+  2. **Wonder Lab:** 4 interactive activities covering step sequencing, spotting silly instructions, predicting order swaps, and an SVG-aligned interactive scene for identifying coded devices.
+  3. **Story (7 Illustrated Slides):** Gradually introduces coding, programming, algorithms, programming languages, Python, `print()`, and `input()`.
+  4. **Simulations (3 Working Labs):**
+     - *Simulation A:* Drag/button Algorithm Sequencer to water a classroom plant.
+     - *Simulation B:* Safe educational Python `print()` Command Explorer (`src/utils/pythonSimulator.js`, clearly scoped to Module 1 commands).
+     - *Simulation C:* Interactive Greeting Bot Workshop combining `name = input("What is your name?")` and `print("Hello", name)`.
+  5. **Practice Arena (10 Worlds × 10 Questions = 100 Unique Questions):** Supports multiple-choice, output prediction, sequence ordering, fill-in-code, and clickable image selection, with per-question hints, feedback, and retries.
+  6. **Reflection & Badge:** Live progress summary, 3-question final check, and Junior Python Coder badge.
+- **Centralized `AudioController` (`src/audio/AudioController.js`):** Single-channel playback, synchronous `stopAll()` on phase/slide/question/hint navigation, monotonic `navigationEpoch` & `playbackToken` cancellation of stale/skipped clips, rapid-click deduplication, and silent preloading.
 
 ---
 
-## Documentation Index
+## Visual & Audio Asset Status
 
-| Document | Purpose |
-| :--- | :--- |
-| [PROJECT_PLAN.md](./PROJECT_PLAN.md) | 10-stage development plan with deliverables, dependencies, and completion criteria |
-| [REQUIREMENTS.md](./REQUIREMENTS.md) | Functional, pedagogical, audio, visual, security, and technical requirements |
-| [DEVELOPMENT_ROADMAP.md](./DEVELOPMENT_ROADMAP.md) | Phased roadmap, milestone schedule, and interactive development checklist |
-| [docs/architecture.md](./docs/architecture.md) | System architecture, component hierarchy, state flow, and multi-module extensibility |
-| [docs/design_system.md](./docs/design_system.md) | Grade 4 UI/UX design system, typography, color palette, motion, and accessibility |
-| [docs/learning_flow.md](./docs/learning_flow.md) | Pedagogical progression across Intro, Wonder, Story, Simulation, Practice, and Reflection |
-| [docs/audio_plan.md](./docs/audio_plan.md) | ElevenLabs offline MP3 generation workflow, manifest structure, and AudioController design |
-| [docs/image_asset_plan.md](./docs/image_asset_plan.md) | Visual identity, asset inventory, hitbox mapping spec, and verification rules |
-| [docs/testing_plan.md](./docs/testing_plan.md) | Unit, integration, audio-race, hitbox, and UX testing strategy |
+- **Images (`public/assets/images/`):** 13/13 assets present and validated (6 AI-generated illustrations + 7 custom SVG vector illustrations).
+- **ElevenLabs MP3 Narration (`public/assets/audio/`):** 232 narration entries are mapped in `src/data/audioManifest.js` (Voice ID `Xb7hH8MSUJpSbSDYk0k2`, including 100 question and 100 hint clips). **0 MP3 files are currently generated on disk** because no private `ELEVENLABS_API_KEY` is configured in `.env`.
 
 ---
 
-## Planned Scripts (Once Dependencies Are Installed)
+## Setup & Commands
 
 ```bash
-# Install dependencies (Stage 9)
+cd Grade_4/Module_1
+
+# 1. Install dependencies
 npm install
 
-# Run local development server
+# 2. Run local development server
 npm run dev
 
-# Run automated test suite
-npm run test
+# 3. Run automated tests
+npm test
 
-# Generate ElevenLabs MP3 narrations offline (requires ELEVENLABS_API_KEY in .env)
-npm run audio:generate
-
-# Verify all audio and image manifests against files on disk
+# 4. Validate Practice questions, images, hitboxes & key security
 npm run assets:validate
+
+# 5. Generate ElevenLabs MP3 files offline (requires your private key)
+cp .env.example .env
+# Edit .env and set ELEVENLABS_API_KEY=<your_real_key>
+npm run audio:generate
+node scripts/validate_assets.js --strict-audio
+
+# 6. Build for production
+npm run build
 ```

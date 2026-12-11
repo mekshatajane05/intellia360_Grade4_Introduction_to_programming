@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 562" role="img" aria-label="Friendly Python mascot coiled beside a laptop and Pip the Robot">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ecfeff"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="562" fill="url(#bg5)"/>
+  <circle cx="500" cy="280" r="210" fill="#ffffff" opacity="0.6"/>
+  <!-- Friendly Python Mascot (Blue + Gold Stylized Snake) -->
+  <g transform="translate(185,115)">
+    <path d="M90 220c-45 0-75-30-75-72 0-48 42-68 100-68h60c28 0 44-16 44-42s-16-40-46-40h-68c-24 0-42 16-42 38" fill="none" stroke="#2563eb" stroke-width="54" stroke-linecap="round"/>
+    <path d="M250 130c45 0 75 30 75 72 0 48-42 68-100 68h-60c-28 0-44 16-44 42s16 40 46 40h68c24 0 42-16 42-38" fill="none" stroke="#f59e0b" stroke-width="54" stroke-linecap="round"/>
+    <!-- Cute eyes on top loop -->
+    <circle cx="96" cy="38" r="10" fill="#ffffff"/>
+    <circle cx="98" cy="38" r="5" fill="#0f172a"/>
+    <circle cx="242" cy="312" r="10" fill="#ffffff"/>
+    <circle cx="244" cy="312" r="5" fill="#0f172a"/>
+  </g>
+  <!-- Pip smiling beside Python -->
+  <g transform="translate(615,155)">
+    <line x1="90" y1="0" x2="90" y2="26" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="90" cy="0" r="11" fill="#f59e0b"/>
+    <rect x="20" y="26" width="140" height="112" rx="32" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>
+    <rect x="38" y="46" width="104" height="66" rx="16" fill="#1e293b"/>
+    <circle cx="68" cy="76" r="10" fill="#fbbf24"/>
+    <circle cx="112" cy="76" r="10" fill="#fbbf24"/>
+    <path d="M74 94q16 12 32 0" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+    <rect x="30" y="142" width="120" height="115" rx="28" fill="#2563eb" stroke="#1e293b" stroke-width="6"/>
+    <rect x="55" y="168" width="70" height="45" rx="10" fill="#dcfce7" stroke="#1e293b" stroke-width="4"/>
+    <circle cx="90" cy="190" r="12" fill="#22c55e"/>
+  </g>
+  <!-- Sparkle stars -->
+  <path d="M845 120l8 18 18 8-18 8-8 18-8-18-18-8 18-8z" fill="#f59e0b"/>
+  <path d="M135 160l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#7c3aed"/>
+</svg>
