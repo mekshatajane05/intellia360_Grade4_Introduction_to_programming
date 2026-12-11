@@ -1,0 +1,31 @@
+{
+  "name": "intellia360-grade4-module1",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Intellia360 Grade 4 Module 1: Introduction to Coding, Programming & Python + Greeting Bot",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "audio:generate": "node scripts/generate_audio.js",
+    "assets:validate": "node scripts/validate_assets.js"
+  },
+  "dependencies": {
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "dotenv": "^16.4.7",
+    "jsdom": "^25.0.1",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  }
+}
