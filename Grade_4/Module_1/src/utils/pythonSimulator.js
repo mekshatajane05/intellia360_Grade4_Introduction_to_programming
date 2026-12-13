@@ -113,6 +113,11 @@ export function evaluatePrintLine(line, vars = {}) {
           error: `Python does not know "${arg}" yet. Did you forget quotes around "${arg}" or forget input()?`,
         };
       }
+    } else if (/^\d+$/.test(arg)) {
+      renderedParts.push(arg);
+    } else if (/^\d+\s*\+\s*\d+$/.test(arg)) {
+      const [a, b] = arg.split('+').map((n) => Number.parseInt(n.trim(), 10));
+      renderedParts.push(String(a + b));
     } else if (arg.includes('+') && !arg.startsWith('"') && !arg.startsWith("'")) {
       return {
         ok: false,
@@ -215,6 +220,30 @@ export function runEducationalPython(code, { userInput = '' } = {}) {
         steps,
         error: 'Remember: input() uses a lowercase "i" in Python.',
       };
+    }
+
+    // Check simple variable assignment: varName = "text" or varName = 42
+    const simpleAssign = line.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*=\s*(.+)$/);
+    if (simpleAssign && !/^input\s*\(/i.test(simpleAssign[2].trim())) {
+      const [, varName, rhs] = simpleAssign;
+      const rhsTrim = rhs.trim();
+      if (/^\d+$/.test(rhsTrim)) {
+        vars[varName] = rhsTrim;
+        steps.push({
+          line,
+          explanation: `Python stored the number ${rhsTrim} inside the variable "${varName}".`,
+        });
+        continue;
+      }
+      const parsedStr = parseStringLiteral(rhsTrim);
+      if (parsedStr.ok) {
+        vars[varName] = parsedStr.value;
+        steps.push({
+          line,
+          explanation: `Python stored "${parsedStr.value}" inside the variable "${varName}".`,
+        });
+        continue;
+      }
     }
 
     if (/^print/i.test(line)) {

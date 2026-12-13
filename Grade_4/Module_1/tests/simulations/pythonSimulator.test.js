@@ -27,6 +27,12 @@ describe('Educational Python Simulator (Module 1)', () => {
     expect(res.outputs).toEqual(['Hi Leo']);
   });
 
+  it('supports simple variables, numbers, and comments safely', () => {
+    const res = runEducationalPython('# Comment line\nrobot = "Pip"\nprint("Hi", robot)\nprint(5 + 3)');
+    expect(res.ok).toBe(true);
+    expect(res.outputs).toEqual(['Hi Pip', '8']);
+  });
+
   it('returns child-friendly errors for common beginner mistakes', () => {
     expect(runEducationalPython('Print("Hi")').ok).toBe(false);
     expect(runEducationalPython('print(Hello)').ok).toBe(false);

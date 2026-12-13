@@ -3,18 +3,60 @@ import { PRACTICE_WORLDS } from './practiceWorlds/index.js';
 import { STORY_SLIDES } from './moduleContent.js';
 
 /**
- * Normalizes Python symbols so ElevenLabs speaks them clearly for Grade 4 learners.
+ * Formats text into child-friendly spoken narration for ElevenLabs without altering
+ * any displayed UI text.
+ * - Speaks `print()` as "print" and `input()` as "input"
+ * - Reads code prompts cleanly without awkward symbol names
+ * - Adds natural pauses between instructions, sentences, and code examples
+ *
  * @param {string} text
  * @returns {string}
  */
 export function formatNarrationSpeech(text) {
   return String(text || '')
-    .replace(/print\(\)/g, 'the print command')
-    .replace(/input\(\)/g, 'the input command')
-    .replace(/print\("([^"]*)"\)/g, 'print "$1"')
-    .replace(/input\("([^"]*)"\)/g, 'input "$1"')
+    .replace(/print\(\)/gi, 'print')
+    .replace(/input\(\)/gi, 'input')
+    .replace(/print\s*\(([^)]*)\)/gi, (_, inner) => {
+      const cleaned = inner.replace(/["']/g, '').replace(/,/g, ', ').trim();
+      return cleaned ? `print ${cleaned}` : 'print';
+    })
+    .replace(/input\s*\(([^)]*)\)/gi, (_, inner) => {
+      const cleaned = inner.replace(/["']/g, '').replace(/,/g, ', ').trim();
+      return cleaned ? `input ${cleaned}` : 'input';
+    })
     .replace(/____+/g, 'blank')
-    .replace(/\n+/g, '. ');
+    .replace(/[#*()[\]{}"]/g, ' ')
+    .replace(/->/g, 'then')
+    .replace(/\s*\|\s*/g, '. ')
+    .replace(/\n+/g, '. ')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+/**
+ * Builds spoken narration for a Practice question (including codeSnippet context if present
+ * and not already embedded in the prompt).
+ * @param {import('./schemas.js').PracticeQuestion} q
+ * @returns {string}
+ */
+export function buildQuestionNarrationText(q) {
+  const spokenPrompt = formatNarrationSpeech(q.prompt);
+  if (q.codeSnippet) {
+    const cleanCode = formatNarrationSpeech(q.codeSnippet);
+    if (!spokenPrompt.toLowerCase().includes(cleanCode.toLowerCase())) {
+      return `${spokenPrompt} ... Look at the code: ${cleanCode}.`;
+    }
+  }
+  return spokenPrompt;
+}
+
+/**
+ * Builds encouraging spoken narration for a Practice hint.
+ * @param {import('./schemas.js').PracticeQuestion} q
+ * @returns {string}
+ */
+export function buildHintNarrationText(q) {
+  return `Here is a hint. ${formatNarrationSpeech(q.hint)}`;
 }
 
 const STATIC_ENTRIES = [
@@ -58,7 +100,7 @@ const STATIC_ENTRIES = [
     phase: 'story',
     kind: 'narration',
     path: `/assets/audio/story/story_slide_0${idx + 1}.mp3`,
-    text: `${slide.title}. ${slide.body} ${slide.takeaway}`,
+    text: formatNarrationSpeech(`${slide.title}. ${slide.body} ${slide.takeaway}`),
   })),
   {
     id: 'sim_lab1_intro',
@@ -132,9 +174,20 @@ const STATIC_ENTRIES = [
   },
 ];
 
+/**
+ * Stable question-ID mapping for all 100 Practice questions and 100 hints:
+ *   w01_q01 -> {
+ *     question: "/assets/audio/practice/world-01/question-01.mp3",
+ *     hint: "/assets/audio/practice/world-01/question-01-hint.mp3"
+ *   }
+ */
+export const practiceAudioMap = {};
 const PRACTICE_ENTRIES = [];
+
 for (const world of PRACTICE_WORLDS) {
   const wNum = String(world.id).padStart(2, '0');
+  const worldFolder = `world-${wNum}`;
+
   PRACTICE_ENTRIES.push({
     id: world.audioIntro,
     phase: 'practice',
@@ -144,19 +197,35 @@ for (const world of PRACTICE_WORLDS) {
   });
 
   for (const q of world.questions) {
+    const qNum = String(q.questionNumber).padStart(2, '0');
+    const questionPath = `/assets/audio/practice/${worldFolder}/question-${qNum}.mp3`;
+    const hintPath = `/assets/audio/practice/${worldFolder}/question-${qNum}-hint.mp3`;
+
+    practiceAudioMap[q.id] = {
+      question: questionPath,
+      hint: hintPath,
+    };
+
     PRACTICE_ENTRIES.push({
       id: q.audioQuestion,
+      questionId: q.id,
+      worldId: world.id,
+      questionNumber: q.questionNumber,
       phase: 'practice',
       kind: 'question',
-      path: `/assets/audio/practice/questions/${q.audioQuestion}.mp3`,
-      text: formatNarrationSpeech(q.prompt),
+      path: questionPath,
+      text: buildQuestionNarrationText(q),
     });
+
     PRACTICE_ENTRIES.push({
       id: q.audioHint,
+      questionId: q.id,
+      worldId: world.id,
+      questionNumber: q.questionNumber,
       phase: 'practice',
       kind: 'hint',
-      path: `/assets/audio/practice/hints/${q.audioHint}.mp3`,
-      text: formatNarrationSpeech(q.hint),
+      path: hintPath,
+      text: buildHintNarrationText(q),
     });
   }
 }

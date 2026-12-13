@@ -10,7 +10,7 @@ export function IntroPhase({ onComplete }) {
     <section className="stage-card" aria-labelledby="intro-heading">
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
         <Sparkles size={22} color="#f59e0b" aria-hidden="true" />
-        <span style={{ fontWeight: 800, color: 'var(--color-secondary)', fontSize: '0.92rem' }}>
+        <span style={{ fontWeight: 800, color: 'var(--color-accent-sun)', fontSize: '0.92rem' }}>
           GRADE 4 • MODULE 1 • WELCOME
         </span>
       </div>
@@ -25,14 +25,7 @@ export function IntroPhase({ onComplete }) {
       </div>
 
       <div className="two-col" style={{ marginTop: '1.25rem' }}>
-        <div
-          style={{
-            background: 'var(--color-surface-soft)',
-            border: '2px solid var(--color-border)',
-            borderRadius: 'var(--radius-md)',
-            padding: '1.1rem',
-          }}
-        >
+        <div className="glass-subpanel">
           <h2 style={{ margin: '0 0 0.65rem', fontSize: '1.15rem', fontWeight: 900 }}>
             What You Will Learn Today
           </h2>
@@ -45,21 +38,14 @@ export function IntroPhase({ onComplete }) {
           </ul>
         </div>
 
-        <div
-          style={{
-            background: 'var(--color-accent-sun-soft)',
-            border: '2px solid #fcd34d',
-            borderRadius: 'var(--radius-md)',
-            padding: '1.1rem',
-          }}
-        >
-          <h2 style={{ margin: '0 0 0.5rem', fontSize: '1.15rem', fontWeight: 900, color: '#92400e' }}>
+        <div className="glass-subpanel-amber">
+          <h2 style={{ margin: '0 0 0.5rem', fontSize: '1.15rem', fontWeight: 900, color: 'var(--color-accent-sun)' }}>
             {INTRO_CONTENT.realLifeExample.heading}
           </h2>
-          <p style={{ margin: 0, fontWeight: 600, color: '#78350f' }}>
+          <p style={{ margin: 0, fontWeight: 600, color: 'var(--color-text-main)' }}>
             {INTRO_CONTENT.realLifeExample.description}
           </p>
-          <div style={{ marginTop: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#15803d', fontWeight: 800 }}>
+          <div style={{ marginTop: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--color-success)', fontWeight: 800 }}>
             <CheckCircle2 size={18} aria-hidden="true" />
             <span>Step order makes every recipe—and program—work!</span>
           </div>

@@ -1,19 +1,33 @@
-import { useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2 } from 'lucide-react';
 import { STORY_SLIDES } from '../data/moduleContent.js';
 import { IMAGE_MANIFEST } from '../data/imageManifest.js';
 import { CodeBlockDisplay } from '../components/CodeBlockDisplay.jsx';
+import { FeedbackBanner } from '../components/FeedbackBanner.jsx';
 import { useSceneNarration } from '../hooks/useAudio.js';
 
-export function StoryPhase({ onBack, onComplete }) {
+export function StoryPhase({
+  viewedSlideIds = ['story_01'],
+  storyCheckPassed = false,
+  onViewSlide,
+  onPassStoryCheck,
+  onBack,
+  onComplete,
+}) {
   const [slideIndex, setSlideIndex] = useState(0);
   const slide = STORY_SLIDES[slideIndex];
   const image = IMAGE_MANIFEST[slide.imageId];
 
   useSceneNarration(slide.narrationId, [slide.id]);
 
+  useEffect(() => {
+    onViewSlide?.(slide.id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slide.id]);
+
   const isFirst = slideIndex === 0;
   const isLast = slideIndex === STORY_SLIDES.length - 1;
+  const allSlidesViewed = STORY_SLIDES.every((s) => viewedSlideIds.includes(s.id));
 
   return (
     <section className="stage-card" aria-labelledby="story-heading">
@@ -33,27 +47,35 @@ export function StoryPhase({ onBack, onComplete }) {
             alignItems: 'center',
             gap: '0.4rem',
             fontWeight: 800,
-            color: 'var(--color-secondary)',
+            color: 'var(--color-accent-sun)',
             fontSize: '0.9rem',
           }}
         >
           <BookOpen size={17} aria-hidden="true" />
-          <span>{slide.badge}</span>
+          <span>
+            {slide.badge} • {viewedSlideIds.length}/{STORY_SLIDES.length} READ
+          </span>
         </span>
 
         <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
-          {STORY_SLIDES.map((s, idx) => (
-            <button
-              key={s.id}
-              type="button"
-              className={`btn btn-compact ${idx === slideIndex ? 'btn-primary' : 'btn-outline'}`}
-              onClick={() => setSlideIndex(idx)}
-              aria-label={`Go to story slide ${idx + 1}`}
-              aria-current={idx === slideIndex ? 'step' : undefined}
-            >
-              {idx + 1}
-            </button>
-          ))}
+          {STORY_SLIDES.map((s, idx) => {
+            const viewed = viewedSlideIds.includes(s.id);
+            return (
+              <button
+                key={s.id}
+                type="button"
+                className={`btn btn-compact ${
+                  idx === slideIndex ? 'btn-primary' : viewed ? 'btn-success-soft' : 'btn-outline'
+                }`}
+                onClick={() => setSlideIndex(idx)}
+                aria-label={`Go to story slide ${idx + 1}`}
+                aria-current={idx === slideIndex ? 'step' : undefined}
+              >
+                {viewed && <CheckCircle2 size={13} aria-hidden="true" />}
+                <span>{idx + 1}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -76,20 +98,41 @@ export function StoryPhase({ onBack, onComplete }) {
             />
           )}
 
-          <div
-            style={{
-              background: 'var(--color-primary-soft)',
-              border: '2px solid var(--color-border-strong)',
-              borderRadius: 'var(--radius-md)',
-              padding: '0.85rem 1rem',
-              fontWeight: 800,
-              color: '#1e3a8a',
-            }}
-          >
+          <div className="key-idea-box">
             Key Idea: {slide.takeaway}
           </div>
         </div>
       </div>
+
+      {isLast && (
+        <div className="story-check-panel">
+          {storyCheckPassed ? (
+            <FeedbackBanner
+              tone="success"
+              title="Story Completed!"
+              message="You read all 7 story slides and confirmed Pip’s Python takeaway. Ready for the Simulation Labs!"
+            />
+          ) : (
+            <div className="story-check-box">
+              <div>
+                <strong>Story Wrap-Up Check:</strong>{' '}
+                {allSlidesViewed
+                  ? 'Confirm you understand how print() shows text and input() asks questions!'
+                  : `View all ${STORY_SLIDES.length} slides (${viewedSlideIds.length}/${STORY_SLIDES.length} viewed), then confirm below to complete Story.`}
+              </div>
+              <button
+                type="button"
+                className="btn btn-amber"
+                disabled={!allSlidesViewed}
+                onClick={onPassStoryCheck}
+              >
+                <CheckCircle2 size={17} aria-hidden="true" />
+                <span>I Understand — Complete Story</span>
+              </button>
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="action-row">
         <button

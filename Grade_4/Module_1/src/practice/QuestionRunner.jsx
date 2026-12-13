@@ -11,6 +11,7 @@ import {
 import { CodeBlockDisplay } from '../components/CodeBlockDisplay.jsx';
 import { FeedbackBanner } from '../components/FeedbackBanner.jsx';
 import { InteractiveImageMap } from '../components/InteractiveImageMap.jsx';
+import { PracticeTopicVisual } from '../components/PhaseIllustrations.jsx';
 import { validateQuestionAnswer } from '../utils/answerValidators.js';
 import { useAudio, useSceneNarration } from '../hooks/useAudio.js';
 
@@ -126,9 +127,12 @@ export function QuestionRunner({
           </h2>
         </div>
 
-        <button type="button" className="btn btn-outline btn-compact" onClick={onExitWorld}>
-          All 10 Worlds
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <PracticeTopicVisual worldId={world.id} showHint={showHint} />
+          <button type="button" className="btn btn-outline btn-compact" onClick={onExitWorld}>
+            All 10 Worlds
+          </button>
+        </div>
       </div>
 
       {/* Progress dots for the 10 questions in this world */}

@@ -22,11 +22,11 @@ export function WorldMap({ worlds, solvedByWorld, onSelectWorld }) {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', fontWeight: 800 }}>
-          <Globe2 size={20} color="#2563eb" aria-hidden="true" />
+          <Globe2 size={20} color="#a855f7" aria-hidden="true" />
           <span>10 Coding Worlds • 100 Questions Total</span>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontWeight: 900, color: '#b45309' }}>
-          <Star size={18} fill="#f59e0b" color="#f59e0b" aria-hidden="true" />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontWeight: 900, color: 'var(--color-accent-sun)' }}>
+          <Star size={18} fill="#fbbf24" color="#fbbf24" aria-hidden="true" />
           <span>{totalSolved} / 100 Solved</span>
         </div>
       </div>
@@ -76,13 +76,13 @@ export function WorldMap({ worlds, solvedByWorld, onSelectWorld }) {
               </div>
 
               <div
-                style={{
-                  marginTop: 'auto',
-                  paddingTop: '0.5rem',
-                  fontSize: '0.88rem',
-                  fontWeight: 800,
-                  color: isComplete ? '#15803d' : 'var(--color-text-main)',
-                }}
+                  style={{
+                    marginTop: 'auto',
+                    paddingTop: '0.5rem',
+                    fontSize: '0.88rem',
+                    fontWeight: 800,
+                    color: isComplete ? 'var(--color-success)' : 'var(--color-text-main)',
+                  }}
               >
                 {solved.length} / {world.questions.length} Questions Complete
               </div>

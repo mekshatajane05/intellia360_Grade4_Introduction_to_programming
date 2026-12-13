@@ -23,11 +23,11 @@ describe('Intellia360 Grade 4 Module 1 Integration', () => {
     expect(screen.getByRole('heading', { name: /Meet Pip the Classroom Robot/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /4\. Simulations/i }));
-    expect(screen.getByRole('heading', { name: /Simulation A: Arrange the Instructions/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Station 1: Code Explorer/i })).toBeInTheDocument();
 
-    // Switch to Greeting Bot Workshop (Lab 3) and test real interaction
-    await user.click(screen.getByRole('button', { name: /Lab 3/i }));
-    expect(screen.getByRole('heading', { name: /Simulation C: Build Your Greeting Bot/i })).toBeInTheDocument();
+    // Switch to Greeting Bot Studio (Station 5) and test real interaction
+    await user.click(screen.getByRole('tab', { name: /Station 05/i }));
+    expect(screen.getByRole('heading', { name: /Station 5: Greeting Bot Studio/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Run Greeting Bot/i }));
     expect(screen.getByText(/Bot replies: Hello Maya/i)).toBeInTheDocument();

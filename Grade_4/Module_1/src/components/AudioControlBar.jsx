@@ -24,9 +24,11 @@ export function AudioControlBar({ audioId, fallbackText }) {
               ? 'Voice Muted'
               : isPlaying
                 ? 'Pip is speaking...'
-                : status === 'unavailable'
-                  ? 'Audio file pending generation — read narration below'
-                  : 'Voice Ready'}
+                : status === 'blocked'
+                  ? 'Click Listen to start Pip’s voice'
+                  : status === 'unavailable'
+                    ? 'Audio file unavailable — read narration below'
+                    : 'Voice Ready'}
           </span>
         </div>
 

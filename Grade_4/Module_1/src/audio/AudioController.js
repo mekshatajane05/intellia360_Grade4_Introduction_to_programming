@@ -293,7 +293,11 @@ export class AudioController {
         return false;
       }
       this.isPlaying = false;
-      this.status = 'unavailable';
+      this.currentAudio = null;
+      const isAutoplayBlocked =
+        err?.name === 'NotAllowedError' ||
+        /autoplay|user didn't interact|not allowed/i.test(err?.message || '');
+      this.status = isAutoplayBlocked ? 'blocked' : 'unavailable';
       this.lastError = err?.message || 'Unable to play audio clip';
       this.notify();
       return false;

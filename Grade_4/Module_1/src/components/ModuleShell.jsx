@@ -1,5 +1,6 @@
 import { CheckCircle2, Sparkles, BookOpen, Cpu, Trophy, Award, Compass } from 'lucide-react';
 import { AudioControlBar } from './AudioControlBar.jsx';
+import { SpaceBackdrop } from './SpaceBackdrop.jsx';
 
 export const PHASE_META = [
   { id: 'intro', label: 'Intro', icon: Sparkles },
@@ -11,8 +12,9 @@ export const PHASE_META = [
 ];
 
 /**
- * Shared learning shell providing top navigation, phase stepper,
- * centralized audio bar, and semantic main stage landmark.
+ * Shared learning shell providing top navigation, 3-state phase stepper
+ * (Completed = green + checkmark, Active = orange/yellow, Incomplete = muted purple),
+ * XP/badge HUD, centralized audio bar, and semantic main stage landmark.
  */
 export function ModuleShell({
   currentPhase,
@@ -25,28 +27,31 @@ export function ModuleShell({
 }) {
   return (
     <div className="app-shell">
+      <SpaceBackdrop />
+
       <a href="#main-stage" className="visually-hidden">
         Skip to learning stage
       </a>
 
       <header className="top-header">
         <div className="top-header-inner">
-          <div className="brand-pill">
-            <span className="brand-badge">G4 • M1</span>
-            <span>Intellia360 Python Explorer</span>
-          </div>
-
-          <nav aria-label="Learning phases">
+          <nav aria-label="Learning phases" className="phase-nav">
             <ol className="phase-stepper">
               {PHASE_META.map((phase, idx) => {
                 const Icon = phase.icon;
                 const isCurrent = currentPhase === phase.id;
-                const isDone = completedPhases.includes(phase.id) && !isCurrent;
+                const isDone = completedPhases.includes(phase.id);
+                const stateClass = isDone
+                  ? `is-done ${isCurrent ? 'is-current' : ''}`
+                  : isCurrent
+                    ? 'is-active'
+                    : 'is-incomplete';
+
                 return (
                   <li key={phase.id}>
                     <button
                       type="button"
-                      className={`phase-step-btn ${isDone ? 'is-done' : ''}`}
+                      className={`phase-step-btn ${stateClass}`}
                       aria-current={isCurrent ? 'step' : undefined}
                       onClick={() => onSelectPhase(phase.id)}
                     >

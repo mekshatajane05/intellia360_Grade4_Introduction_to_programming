@@ -1,15 +1,21 @@
 import { useState } from 'react';
-import { ArrowLeft, Award, RotateCcw } from 'lucide-react';
+import { ArrowLeft, Award, CheckCircle2, RotateCcw } from 'lucide-react';
 import { REFLECTION_CHECK } from '../data/moduleContent.js';
 import { IMAGE_MANIFEST } from '../data/imageManifest.js';
 import { MascotBubble } from '../components/MascotBubble.jsx';
 import { FeedbackBanner } from '../components/FeedbackBanner.jsx';
+import { ReflectTrophyVisual } from '../components/PhaseIllustrations.jsx';
+import { BADGE_DEFINITIONS } from '../utils/progressState.js';
 import { useAudio, useSceneNarration } from '../hooks/useAudio.js';
 
 export function ReflectionPhase({
-  completedPhases,
-  solvedByWorld,
-  firstTryCount,
+  completedPhases = [],
+  earnedBadges = [],
+  xp = 0,
+  solvedByWorld = {},
+  firstTryCount = 0,
+  reflectionPassed = false,
+  onPassFinalCheck,
   onBack,
   onRestartModule,
 }) {
@@ -37,6 +43,7 @@ export function ReflectionPhase({
     setChecked(true);
     if (checkScore === REFLECTION_CHECK.length) {
       play('reflection_02_celebrate');
+      onPassFinalCheck?.();
     } else {
       play('fb_retry');
     }
@@ -44,11 +51,14 @@ export function ReflectionPhase({
 
   return (
     <section className="stage-card" aria-labelledby="reflection-heading">
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
-        <Award size={22} color="#f59e0b" aria-hidden="true" />
-        <span style={{ fontWeight: 800, color: 'var(--color-secondary)', fontSize: '0.9rem' }}>
-          REFLECTION &amp; ACHIEVEMENT
-        </span>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.35rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <Award size={22} color="#f59e0b" aria-hidden="true" />
+          <span style={{ fontWeight: 800, color: 'var(--color-accent-sun)', fontSize: '0.9rem' }}>
+            REFLECTION &amp; ACHIEVEMENT
+          </span>
+        </div>
+        <ReflectTrophyVisual passed={reflectionPassed} />
       </div>
 
       <h1 id="reflection-heading" className="phase-title">
@@ -62,21 +72,15 @@ export function ReflectionPhase({
       </div>
 
       <div className="two-col" style={{ alignItems: 'center' }}>
-        <div
-          style={{
-            display: 'grid',
-            gap: '0.75rem',
-            background: 'var(--color-surface-soft)',
-            border: '2px solid var(--color-border)',
-            borderRadius: 'var(--radius-md)',
-            padding: '1.1rem',
-          }}
-        >
+        <div className="glass-subpanel">
           <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 900 }}>
             Your Module 1 Progress Summary
           </h2>
           <div>
-            <strong>Learning Phases Explored:</strong> {completedPhases.length} / 6
+            <strong>Total XP Earned:</strong> {xp} XP
+          </div>
+          <div>
+            <strong>Phases Completed:</strong> {completedPhases.length} / 6
           </div>
           <div>
             <strong>Practice Worlds Completed:</strong> {completedWorlds} / 10
@@ -93,10 +97,27 @@ export function ReflectionPhase({
           <img
             src={badgeImg.path}
             alt={badgeImg.alt}
-            style={{ width: '190px', height: '190px', borderRadius: '24px' }}
+            className={`badge-artwork ${reflectionPassed ? 'is-unlocked' : ''}`}
           />
-          <strong style={{ color: '#b45309' }}>Junior Python Coder Badge</strong>
+          <strong style={{ color: 'var(--color-accent-sun)' }}>
+            {reflectionPassed ? 'Junior Python Coder Badge (Unlocked!)' : 'Junior Python Coder Badge (Pass 3/3 below to unlock)'}
+          </strong>
         </div>
+      </div>
+
+      <div className="badges-showcase">
+        {BADGE_DEFINITIONS.map((b) => {
+          const unlocked = earnedBadges.some((eb) => eb.id === b.id);
+          return (
+            <div key={b.id} className={`badge-tile ${unlocked ? 'is-unlocked' : 'is-locked'}`}>
+              <div className="badge-tile-head">
+                {unlocked ? <CheckCircle2 size={16} aria-hidden="true" /> : <Award size={16} aria-hidden="true" />}
+                <span>{b.title}</span>
+              </div>
+              <small>{b.description}</small>
+            </div>
+          );
+        })}
       </div>
 
       <div

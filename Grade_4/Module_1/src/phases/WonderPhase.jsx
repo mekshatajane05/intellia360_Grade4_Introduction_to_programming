@@ -1,15 +1,23 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, RotateCcw } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, CheckCircle2, RotateCcw } from 'lucide-react';
 import { WONDER_ACTIVITIES } from '../data/moduleContent.js';
 import { IMAGE_MANIFEST } from '../data/imageManifest.js';
 import { MascotBubble } from '../components/MascotBubble.jsx';
 import { FeedbackBanner } from '../components/FeedbackBanner.jsx';
 import { InteractiveImageMap } from '../components/InteractiveImageMap.jsx';
+import { WonderMysteryVisual } from '../components/PhaseIllustrations.jsx';
 import { useAudio, useSceneNarration } from '../hooks/useAudio.js';
 
 const SCRAMBLED_INITIAL = ['bus', 'wake', 'pack', 'brush'];
 
-export function WonderPhase({ onBack, onComplete }) {
+export function WonderPhase({
+  completedActivityIds = [],
+  foundDeviceIds = [],
+  onCompleteActivity,
+  onFoundDevice,
+  onBack,
+  onComplete,
+}) {
   const [stepIdx, setStepIdx] = useState(0); // 0..2 = WONDER_ACTIVITIES, 3 = coded scene
   const { play } = useAudio();
 
@@ -22,12 +30,13 @@ export function WonderPhase({ onBack, onComplete }) {
   const [choiceFeedback, setChoiceFeedback] = useState({});
 
   // Activity 4: Interactive image object discovery
-  const [foundDeviceIds, setFoundDeviceIds] = useState([]);
   const [sceneFeedback, setSceneFeedback] = useState(null);
 
   const isSceneStep = stepIdx === WONDER_ACTIVITIES.length;
   const activeActivity = isSceneStep ? null : WONDER_ACTIVITIES[stepIdx];
   const currentNarrationId = isSceneStep ? 'wonder_04_devices' : activeActivity.narrationId;
+  const currentActivityId = isSceneStep ? 'wonder_04_devices' : activeActivity.id;
+  const isCurrentSolved = completedActivityIds.includes(currentActivityId);
 
   useSceneNarration(currentNarrationId, [stepIdx]);
 
@@ -46,6 +55,7 @@ export function WonderPhase({ onBack, onComplete }) {
     if (isCorrect) {
       setOrderStatus({ tone: 'success', message: act.successFeedback });
       play('sim_feedback_correct');
+      onCompleteActivity?.(act.id);
     } else {
       setOrderStatus({ tone: 'retry', message: act.retryFeedback });
       play('sim_feedback_retry');
@@ -67,6 +77,7 @@ export function WonderPhase({ onBack, onComplete }) {
         [activity.id]: { tone: 'success', message: activity.successFeedback },
       }));
       play('sim_feedback_correct');
+      onCompleteActivity?.(activity.id);
     } else {
       setChoiceFeedback((prev) => ({
         ...prev,
@@ -78,9 +89,7 @@ export function WonderPhase({ onBack, onComplete }) {
 
   const handleSelectSceneRegion = (region) => {
     if (region.isCorrect) {
-      if (!foundDeviceIds.includes(region.id)) {
-        setFoundDeviceIds((prev) => [...prev, region.id]);
-      }
+      onFoundDevice?.(region.id);
       setSceneFeedback({ tone: 'success', title: region.label, message: region.feedback });
       play('sim_feedback_correct');
     } else {
@@ -95,21 +104,26 @@ export function WonderPhase({ onBack, onComplete }) {
   return (
     <section className="stage-card" aria-labelledby="wonder-heading">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
-        <span style={{ fontWeight: 800, color: 'var(--color-secondary)', fontSize: '0.9rem' }}>
-          WONDER LAB • ACTIVITY {stepIdx + 1} OF 4
+        <span style={{ fontWeight: 800, color: 'var(--color-accent-sun)', fontSize: '0.9rem' }}>
+          WONDER LAB • ACTIVITY {stepIdx + 1} OF 4 • {completedActivityIds.length}/4 SOLVED
         </span>
         <div style={{ display: 'flex', gap: '0.35rem' }}>
-          {[0, 1, 2, 3].map((idx) => (
-            <button
-              key={idx}
-              type="button"
-              className={`btn btn-compact ${idx === stepIdx ? 'btn-primary' : 'btn-outline'}`}
-              onClick={() => setStepIdx(idx)}
-              aria-current={idx === stepIdx ? 'step' : undefined}
-            >
-              {idx + 1}
-            </button>
-          ))}
+          {[0, 1, 2, 3].map((idx) => {
+            const actId = idx < WONDER_ACTIVITIES.length ? WONDER_ACTIVITIES[idx].id : 'wonder_04_devices';
+            const solved = completedActivityIds.includes(actId);
+            return (
+              <button
+                key={idx}
+                type="button"
+                className={`btn btn-compact ${idx === stepIdx ? 'btn-primary' : solved ? 'btn-success-soft' : 'btn-outline'}`}
+                onClick={() => setStepIdx(idx)}
+                aria-current={idx === stepIdx ? 'step' : undefined}
+              >
+                {solved && <CheckCircle2 size={14} aria-hidden="true" />}
+                <span>{idx + 1}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -117,8 +131,9 @@ export function WonderPhase({ onBack, onComplete }) {
         {isSceneStep ? '4. Spot What Uses Computer Code!' : activeActivity.title}
       </h1>
 
-      <div style={{ margin: '0.85rem 0 1.1rem' }}>
-        <MascotBubble mood={orderStatus?.tone === 'retry' ? 'confused' : 'thinking'}>
+      <div className="wonder-hero-row" style={{ margin: '0.85rem 0 1.1rem' }}>
+        <WonderMysteryVisual stepIdx={stepIdx} isSolved={isCurrentSolved} />
+        <MascotBubble mood={orderStatus?.tone === 'retry' ? 'confused' : isCurrentSolved ? 'celebrate' : 'thinking'}>
           {isSceneStep
             ? `Click the ${totalCodedDevices} objects on the desk that run on computer code! (${foundDeviceIds.length}/${totalCodedDevices} found)`
             : activeActivity.prompt}

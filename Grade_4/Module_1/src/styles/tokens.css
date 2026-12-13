@@ -1,52 +1,63 @@
 :root {
-  /* Surface & Canvas */
-  --color-bg-canvas: #f4f8ff;
-  --color-bg-gradient: linear-gradient(160deg, #eff6ff 0%, #f8fafc 55%, #fefce8 100%);
-  --color-surface: #ffffff;
-  --color-surface-soft: #f8fafc;
-  --color-border: #dbeafe;
-  --color-border-strong: #93c5fd;
+  /* Deep Navy & Dark Purple Canvas (matched to reference theme) */
+  --color-bg-canvas: #09061a;
+  --color-bg-gradient: radial-gradient(circle at 18% 12%, rgba(124, 58, 237, 0.36) 0%, transparent 45%),
+    radial-gradient(circle at 82% 80%, rgba(34, 211, 238, 0.14) 0%, transparent 42%),
+    linear-gradient(155deg, #09061a 0%, #150b34 48%, #0d122b 100%);
 
-  /* Brand & Accents */
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
-  --color-primary-soft: #dbeafe;
-  --color-secondary: #7c3aed;
-  --color-secondary-soft: #ede9fe;
-  --color-accent-sun: #f59e0b;
-  --color-accent-sun-soft: #fef3c7;
+  /* Purple Glassmorphism Surfaces */
+  --color-surface: rgba(29, 17, 68, 0.8);
+  --color-surface-soft: rgba(45, 27, 94, 0.64);
+  --color-border: rgba(167, 139, 250, 0.28);
+  --color-border-strong: rgba(196, 181, 253, 0.52);
 
-  /* Feedback */
-  --color-success: #15803d;
-  --color-success-bg: #dcfce7;
-  --color-success-border: #86efac;
-  --color-retry: #c2410c;
-  --color-retry-bg: #ffedd5;
-  --color-retry-border: #fdba74;
+  /* Cyan Glowing Active Navigation & Borders */
+  --color-cyan: #22d3ee;
+  --color-cyan-soft: rgba(34, 211, 238, 0.16);
+  --color-cyan-border: rgba(34, 211, 238, 0.72);
+  --shadow-cyan: 0 0 18px rgba(34, 211, 238, 0.42);
 
-  /* Typography */
-  --color-text-main: #0f172a;
-  --color-text-muted: #475569;
-  --color-code-bg: #1e293b;
+  /* Bright Yellow Selected Tabs & Primary Action Buttons */
+  --color-primary: #facc15;
+  --color-primary-hover: #fde047;
+  --color-primary-soft: rgba(250, 204, 21, 0.18);
+  --color-secondary: #a855f7;
+  --color-secondary-soft: rgba(168, 85, 247, 0.22);
+  --color-accent-sun: #facc15;
+  --color-accent-sun-soft: rgba(250, 204, 21, 0.16);
+
+  /* Feedback & Completion */
+  --color-success: #4ade80;
+  --color-success-bg: rgba(22, 163, 74, 0.24);
+  --color-success-border: rgba(74, 222, 128, 0.6);
+  --color-retry: #fb923c;
+  --color-retry-bg: rgba(234, 88, 12, 0.22);
+  --color-retry-border: rgba(251, 146, 60, 0.65);
+
+  /* Typography (White Headings & Lavender Secondary Text) */
+  --color-text-main: #ffffff;
+  --color-text-muted: #c4b5fd;
+  --color-text-lavender: #d8b4fe;
+  --color-code-bg: #0b1120;
   --color-code-text: #e2e8f0;
-  --color-code-keyword: #93c5fd;
+  --color-code-keyword: #c084fc;
   --color-code-string: #86efac;
-  --color-code-var: #fcd34d;
+  --color-code-var: #fde047;
 
   /* Font Stacks */
   --font-sans: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
 
   /* Radii & Shadows */
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
   --radius-pill: 999px;
-  --shadow-card: 0 10px 30px -10px rgba(37, 99, 235, 0.14), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
-  --shadow-soft: 0 4px 14px rgba(15, 23, 42, 0.08);
+  --shadow-card: 0 20px 48px -14px rgba(5, 3, 20, 0.72), 0 0 28px rgba(139, 92, 246, 0.16);
+  --shadow-soft: 0 8px 22px rgba(7, 4, 24, 0.45);
 
   /* Spacing & Layout */
-  --header-height: 72px;
-  --max-stage-width: 1080px;
+  --header-height: 76px;
+  --max-stage-width: 1120px;
   --tap-min: 48px;
 }
